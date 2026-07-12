@@ -1,1 +1,19 @@
-<p>login works!</p>
+<h1>Ingresar al Sistema</h1>
+
+<form [formGroup]="loginForm">
+    <label for="">Ingrese Correo:</label>
+    <input type="email" formControlName="email">
+    <br>
+    <label for="">Ingrese Contraseña</label>
+    <input type="password" formControlName="password">
+    <br>
+
+    <button (click)="funIngresarConLaravel()"[disabled]="!loginForm.valid">Ingresar al sistema</button>
+</form>
+<hr>
+
+Bienvenido: {{respuesta_login().usuario?.name}}
+<hr>
+{{loginForm.value | json}}
+
+VALIDADO: {{loginForm.valid}}
