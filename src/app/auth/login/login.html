@@ -1,6 +1,6 @@
 <h1>Ingresar al Sistema</h1>
 
-<form [formGroup]="loginForm">
+<div [formGroup]="loginForm">
     <label for="">Ingrese Correo:</label>
     <input type="email" formControlName="email">
     <br>
@@ -8,8 +8,11 @@
     <input type="password" formControlName="password">
     <br>
 
-    <button (click)="funIngresarConLaravel()"[disabled]="!loginForm.valid">Ingresar al sistema</button>
-</form>
+    <button (click)="funIngresarConLaravel()"[disabled]="!loginForm.valid || loading()">Ingresar al sistema</button>
+    @if (loading()) {
+      <h1>procesando...</h1>
+    }
+  </div>
 <hr>
 
 Bienvenido: {{respuesta_login().usuario?.name}}

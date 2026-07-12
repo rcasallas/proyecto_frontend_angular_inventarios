@@ -18,6 +18,11 @@ export class AuthService {
   }
   funPerfil(){
 
+    return this.http.get(
+      `${this.url_base}/api/v1/auth/profile` /*, {
+      headers: { Authorization: "Bearer "+localStorage.getItem("access_token")},
+    }*/,
+    );
   }
   funLogout(){
 
